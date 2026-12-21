@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모바일 청첩장</title>
+<meta name="claude:search" content="스크롤해서 보는 한국식 모바일 청첩장 페이지입니다. 전면 사진 위 필기체 제목, 린넨 질감 배경에 인사말, 달력과 D-day, 오시는 길, 사진 갤러리, 계좌 복사 버튼이 차례로 나옵니다. 웨딩 초대장, 모바일 웨딩 카드라고도 부릅니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이준형 ♥ 유나연 결혼합니다">
+<meta property="og:description" content="2027년 5월 16일 일요일">
+<meta property="og:url" content="https://lijunhyeong.github.io/Junhyung-Nayeon/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500&family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f7f4ef;--ink:#3d3532;--soft:#8a7d77;--acc:#9b7a6d;--line:#e3dbd3;--card:#fbf9f5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:#e9e4dd;color:var(--ink);font:16px/1.9 "Gowun Batang",serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+main{max-width:480px;margin:0 auto;background:var(--bg);background-image:repeating-linear-gradient(0deg,rgba(120,100,80,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,100,80,.035) 0 1px,transparent 1px 3px);box-shadow:0 0 40px rgba(0,0,0,.06)}
+section{padding:72px 28px;text-align:center}
+.en{font:500 15px/1 "Cormorant Garamond",serif;letter-spacing:.38em;color:var(--acc);text-indent:.38em;margin:0 0 14px}
+h2{font-size:20px;font-weight:700;margin:0 0 32px;letter-spacing:.02em}
+button{font:inherit;color:inherit;cursor:pointer}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 1s ease,transform 1s ease}.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.hero{position:relative;height:100svh;min-height:600px;max-height:860px;overflow:hidden;color:#fff;display:flex;flex-direction:column;align-items:center;padding:0 20px}
+.hero .ph{position:absolute;inset:0;background:radial-gradient(circle at 70% 58%,#ffe9b8 0,#f7c47e 14%,transparent 34%),linear-gradient(180deg,#e9b56f 0%,#d68e4f 42%,#8a5532 72%,#3e2a20 100%)}
+.hero .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.22),transparent 30%,transparent 65%,rgba(0,0,0,.35))}
+.hero .names{position:relative;margin-top:16vh;font:400 clamp(20px,6vw,26px)/1 "Cormorant Garamond",serif;letter-spacing:.32em;text-indent:.32em;font-variant:small-caps;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.hero .script{position:relative;margin:auto 0;font:400 clamp(96px,30vw,140px)/.82 "Allura",cursive;text-align:center;transform:rotate(-6deg);text-shadow:0 2px 14px rgba(0,0,0,.2);animation:ink 2.4s ease both .3s}
+.hero .script span{display:block}.hero .script span+span{margin-left:.35em}
+.hero .date{position:relative;margin-bottom:12vh;font:400 22px/1 "Cormorant Garamond",serif;letter-spacing:.42em;text-indent:.42em}
+.hero .tip{position:absolute;inset:auto 0 46% 0;font-size:13px;opacity:.75;text-align:center}
+@keyframes ink{from{clip-path:inset(0 100% 0 0);opacity:.4}to{clip-path:inset(0 0 0 0);opacity:1}}
+</style>
+<header class="hero">
+  <div class="ph" id="heroPh"></div>
+  <p class="tip" id="heroTip">대표 사진이 들어갈 자리</p>
+  <div class="names" id="heroNames"></div>
+  <div class="script"><span>The</span><span>Wedding</span></div>
+  <div class="date" id="heroDate"></div>
+</header>
+
+<style>
+.greet p{margin:0}
+.greet .msg{font-size:16.5px;line-height:2.15;color:#5a4f4b}
+.greet hr{width:44px;border:0;border-top:1px solid #c9ada2;margin:40px auto}
+.family{display:grid;gap:10px;font-size:16px;color:var(--soft)}
+.family b{color:var(--ink);font-weight:700;margin-left:6px;font-size:17px}
+.sample{font-size:13px;color:var(--soft);margin-top:36px!important;opacity:.8}
+</style>
+<section class="greet reveal">
+  <p class="en">INVITATION</p>
+  <p class="msg" id="msg"></p>
+  <hr>
+  <div class="family" id="family"></div>
+  <p class="sample" id="sampleNote">지금은 예시 내용이에요. 실제 정보로 바꿔 드릴게요.</p>
+</section>
+
+<style>
+.photo1{aspect-ratio:4/5;background:linear-gradient(160deg,#f3d09b,#cf8d56 50%,#6e4a35);display:grid;place-items:center;color:rgba(255,255,255,.8);font-size:13px}
+.photo1 img{width:100%;height:100%;object-fit:cover;display:block}
+</style>
+<div class="photo1 reveal" id="photo1">사진</div>
+
+<style>
+.cal-when{font:400 22px/1.4 "Cormorant Garamond",serif;letter-spacing:.06em;margin:0 0 30px}
+.cal-when small{display:block;font:15px "Gowun Batang",serif;color:var(--soft);letter-spacing:0}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:8px;font:400 18px/1 "Cormorant Garamond",serif;max-width:360px;margin:0 auto}
+.cal div{height:42px;display:grid;place-items:center}
+.cal .h{color:var(--soft);font-size:15px;letter-spacing:.1em}
+.cal .x{color:#cfc5be}.cal .sun{color:#c0806f}
+.cal .on{background:var(--acc);color:#fff;border-radius:50%;width:42px;margin:0 auto}
+.dday{margin:34px 0 0;color:#5a4f4b}.dday b{color:var(--acc)}
+.cd{display:flex;justify-content:center;gap:14px;margin-top:22px;font-family:"Cormorant Garamond",serif}
+.cd div{width:58px}.cd b{display:block;font-size:26px;font-weight:500}.cd small{font-size:11px;letter-spacing:.2em;color:var(--soft)}
+</style>
+<section class="reveal">
+  <p class="en">WEDDING DAY</p>
+  <h2>예식일</h2>
+  <p class="cal-when" id="when"></p>
+  <div class="cal" id="cal"></div>
+  <div class="cd" id="cd"></div>
+  <p class="dday" id="dday"></p>
+</section>
+
+<style>
+.loc{background:rgba(255,255,255,.35)}
+.venue{font-size:18px;font-weight:700;margin:0}
+.addr{color:var(--soft);margin:2px 0 26px}
+.mapcard{position:relative;height:200px;border-radius:12px;overflow:hidden;background:#efeae2;margin-bottom:16px}
+.mapcard svg{width:100%;height:100%;display:block}
+.btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border:1px solid #d6cbc3;border-radius:8px;background:var(--card);font-size:14.5px;text-decoration:none;color:var(--ink)}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.how{text-align:left;margin-top:40px}
+.how div{padding:22px 0;border-top:1px solid var(--line)}
+.how div:first-child{border-top:0}
+.how h3{display:flex;align-items:center;gap:10px;font-size:17px;margin:0 0 6px}
+.how h3 svg{width:24px;height:24px;stroke:var(--acc)}
+.how p{margin:0;color:#5f5450;white-space:pre-line}
+</style>
+<section class="loc reveal">
+  <p class="en">LOCATION</p>
+  <h2>오시는 길</h2>
+  <p class="venue" id="venue"></p>
+  <p class="addr" id="addr"></p>
+  <div class="mapcard" aria-hidden="true">
+    <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="200" fill="#efeae2"/>
+      <path d="M0 140 L400 95" stroke="#fff" stroke-width="14"/><path d="M150 0 L210 200" stroke="#fff" stroke-width="12"/>
+      <path d="M0 60 L400 40" stroke="#f6f2ec" stroke-width="7"/><path d="M310 0 L340 200" stroke="#f6f2ec" stroke-width="7"/>
+      <rect x="230" y="110" width="70" height="60" rx="6" fill="#e2dbd0"/><rect x="40" y="70" width="80" height="50" rx="6" fill="#dfe7d8"/>
+      <g transform="translate(200 72)"><path d="M0 34 C-14 16 -18 8 -18 0 A18 18 0 0 1 18 0 C18 8 14 16 0 34Z" fill="#9b7a6d"/><circle r="7" fill="#fff"/></g>
+    </svg>
+  </div>
+  <div class="btns">
+    <button class="btn" id="copyAddr" type="button">주소 복사</button>
+    <a class="btn" id="naver" target="_blank" rel="noopener">네이버 지도</a>
+    <a class="btn" id="kakao" target="_blank" rel="noopener">카카오맵</a>
+  </div>
+  <div class="how" id="how"></div>
+</section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.gal button{aspect-ratio:1;border:0;padding:0;display:grid;place-items:center;color:rgba(255,255,255,.75);font-size:12px;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.lb{position:fixed;inset:0;background:rgba(20,16,14,.94);display:none;z-index:9;flex-direction:column}
+.lb.open{display:flex}
+.lb .track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lb .track>div{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:20px}
+.lb .track>div>*{max-width:100%;max-height:80vh;width:100%;aspect-ratio:4/5;border-radius:4px;object-fit:contain}
+.lb .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:26px}
+.lb .nav{display:flex;justify-content:center;gap:30px;padding:16px;color:#fff}
+.lb .nav button{width:44px;height:44px;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:none;color:#fff;font-size:18px}
+</style>
+<section class="reveal" style="padding-inline:0">
+  <p class="en">GALLERY</p>
+  <h2>우리의 순간</h2>
+  <div class="gal" id="gal"></div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-label="사진 크게 보기">
+  <button class="x" id="lbX" type="button" aria-label="닫기">×</button>
+  <div class="track" id="track"></div>
+  <div class="nav"><button id="prev" type="button" aria-label="이전">‹</button><button id="next" type="button" aria-label="다음">›</button></div>
+</div>
+
+<style>
+.acc-intro{color:var(--soft);font-size:15px;margin:-14px 0 30px}
+.acc{max-width:380px;margin:0 auto;display:grid;gap:12px;text-align:left}
+.acc details{border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.acc summary{list-style:none;min-height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;cursor:pointer;font-size:16px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--soft);border-bottom:1.5px solid var(--soft);transform:rotate(45deg);transition:transform .3s}
+.acc details[open] summary::after{transform:rotate(-135deg)}
+.acc .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-top:1px solid var(--line)}
+.acc .row p{margin:0;font-size:14.5px;line-height:1.6}.acc .row small{color:var(--soft);font-size:13px}
+.acc .row button{flex:none;min-height:36px;padding:0 12px;border:1px solid #d6cbc3;border-radius:6px;background:#fff;font-size:13px}
+</style>
+<section class="reveal">
+  <p class="en">ACCOUNT</p>
+  <h2>마음 전하기</h2>
+  <p class="acc-intro">참석이 어려우신 분들을 위해 기재했습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
+  <div class="acc" id="acc"></div>
+</section>
+
+<style>
+.end{padding:90px 28px 110px}
+.end .script2{font:400 64px/1 "Allura",cursive;color:var(--acc);margin:0 0 20px}
+.end p{color:#5a4f4b;margin:0}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:rgba(50,42,38,.92);color:#fff;font-size:14px;padding:10px 18px;border-radius:20px;opacity:0;transition:.3s;pointer-events:none;z-index:10}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<section class="end reveal">
+  <p class="script2">Thank you</p>
+  <p id="closing"></p>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ===== 여기 내용만 바꾸면 청첩장이 바뀝니다 ===== */
+const C = {
+  sample: true,
+  groomEn: "Junhyung", brideEn: "Nayeon",
+  groom: "이준형", bride: "유나연",
+  groomParents: "이OO · OOO", groomRel: "장남",
+  brideParents: "유OO · OOO", brideRel: "장녀",
+  date: [2027, 5, 16], time: [12, 30],
+  message: "서로의 계절이 되어 함께 걷기로 했습니다.\n저희 두 사람의 새로운 시작에\n오셔서 따뜻한 축복을 더해 주세요.",
+  venue: "더채플 OO점 3층 그레이스홀",
+  address: "서울특별시 OO구 OO대로 123",
+  how: [
+    ["subway", "지하철", "O호선 OO역 O번 출구에서\n도보 5분입니다."],
+    ["bus", "버스", "OO 정류장 하차\n간선 000, 지선 0000"],
+    ["car", "주차", "건물 지하 주차장 이용\n하객 2시간 무료입니다."]
+  ],
+  accounts: [
+    ["신랑 측", [["신랑 이준형", "OO은행", "000-0000-0000-00"], ["아버지", "OO은행", "000-000000-000"], ["어머니", "OO은행", "000-00-000000"]]],
+    ["신부 측", [["신부 유나연", "OO은행", "000-0000-0000-00"], ["아버지", "OO은행", "000-000000-000"], ["어머니", "OO은행", "000-00-000000"]]]
+  ],
+  hero: "", photo1: "", gallery: [],
+  closing: "귀한 걸음 해주시는 모든 분들께\n진심으로 감사드립니다."
+};
+/* ================================================ */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const br = s => esc(s).replace(/\n/g, "<br>");
+const DAYS = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+const [Y, M, D] = C.date, [hh, mm] = C.time;
+const wed = new Date(Y, M - 1, D, hh, mm);
+const ampm = hh < 12 ? "오전" : "오후", h12 = hh % 12 || 12;
+
+$("heroNames").textContent = C.groomEn + "  &  " + C.brideEn;
+$("heroDate").textContent = `${Y}.${String(M).padStart(2,"0")}.${String(D).padStart(2,"0")}`;
+if (C.hero) { $("heroPh").innerHTML = `<img src="${esc(C.hero)}" alt="">`; $("heroTip").remove(); }
+if (C.photo1) $("photo1").innerHTML = `<img src="${esc(C.photo1)}" alt="">`;
+if (!C.sample) $("sampleNote").remove();
+
+$("msg").innerHTML = br(C.message);
+$("family").innerHTML = `<p>${esc(C.groomParents)}의 ${esc(C.groomRel)}<b>${esc(C.groom)}</b></p><p>${esc(C.brideParents)}의 ${esc(C.brideRel)}<b>${esc(C.bride)}</b></p>`;
+
+$("when").innerHTML = `${Y}. ${M}. ${D}. ${DAYS[wed.getDay()]} ${hh<12?"AM":"PM"} ${h12}:${String(mm).padStart(2,"0")}<small>${Y}년 ${M}월 ${D}일 ${"일월화수목금토"[wed.getDay()]}요일 ${ampm} ${h12}시${mm?" "+mm+"분":""}</small>`;
+
+const first = new Date(Y, M - 1, 1).getDay(), last = new Date(Y, M, 0).getDate(), prevLast = new Date(Y, M - 1, 0).getDate();
+let cells = "SMTWTFS".split("").map((d,i) => `<div class="h${i===0?" sun":""}">${d}</div>`).join("");
+for (let i = first - 1; i >= 0; i--) cells += `<div class="x">${prevLast - i}</div>`;
+for (let d = 1; d <= last; d++) cells += `<div class="${d===D?"on":""}${(first+d-1)%7===0&&d!==D?" sun":""}">${d}</div>`;
+const tail = (7 - (first + last) % 7) % 7;
+for (let d = 1; d <= tail; d++) cells += `<div class="x">${d}</div>`;
+$("cal").innerHTML = cells;
+
+function tick() {
+  const now = new Date(), diff = wed - now;
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.round((new Date(Y, M - 1, D) - today) / 864e5);
+  const s = Math.max(0, Math.floor(diff / 1000));
+  const parts = [[Math.floor(s/86400),"DAYS"],[Math.floor(s%86400/3600),"HOUR"],[Math.floor(s%3600/60),"MIN"],[s%60,"SEC"]];
+  $("cd").innerHTML = parts.map(([v,l]) => `<div><b>${v}</b><small>${l}</small></div>`).join("");
+  $("dday").innerHTML = days > 0 ? `${esc(C.groom)} ♥ ${esc(C.bride)}의 결혼식이 <b>${days}일</b> 남았어요` : days === 0 ? `오늘은 <b>결혼식 날</b>이에요` : `<b>${-days}일</b> 전 결혼했어요`;
+}
+tick(); setInterval(tick, 1000);
+
+$("venue").textContent = C.venue;
+$("addr").textContent = C.address;
+$("naver").href = "https://map.naver.com/p/search/" + encodeURIComponent(C.address);
+$("kakao").href = "https://map.kakao.com/link/search/" + encodeURIComponent(C.address);
+const ICON = {
+  subway: '<rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/>',
+  bus: '<rect x="3" y="4" width="18" height="13" rx="3"/><path d="M3 10h18M7 20v-3M17 20v-3"/>',
+  car: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/>'
+};
+$("how").innerHTML = C.how.map(([k,t,d]) => `<div><h3><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round">${ICON[k]||""}</svg>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
+
+const tones = ["#e8b67c,#a8683f","#cbb8a8,#7c6658","#d9a37a,#5c4033","#b9a898,#5e5048","#efc58e,#b0703f","#c7b2a3,#6d574a"];
+const pics = C.gallery.length ? C.gallery : tones.map(t => "g:" + t);
+const tile = (p, i) => p.startsWith("g:") ? `<span style="display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(150deg,${p.slice(2)})">사진 ${i+1}</span>` : `<img src="${esc(p)}" alt="" loading="lazy">`;
+$("gal").innerHTML = pics.map((p,i) => `<button type="button" data-i="${i}" aria-label="사진 ${i+1} 크게 보기">${tile(p,i)}</button>`).join("");
+$("track").innerHTML = pics.map((p,i) => `<div>${p.startsWith("g:") ? `<span style="display:grid;place-items:center;color:#fff;background:linear-gradient(150deg,${p.slice(2)})">사진 ${i+1}</span>` : `<img src="${esc(p)}" alt="">`}</div>`).join("");
+const lb = $("lb"), track = $("track");
+const go = i => track.children[Math.max(0, Math.min(pics.length - 1, i))]?.scrollIntoView({inline:"center", block:"nearest"});
+const cur = () => Math.round(track.scrollLeft / track.clientWidth);
+$("gal").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lb.classList.add("open"); document.body.style.overflow = "hidden"; requestAnimationFrame(() => go(+b.dataset.i)); });
+const close = () => { lb.classList.remove("open"); document.body.style.overflow = ""; };
+$("lbX").onclick = close;
+$("prev").onclick = () => go(cur() - 1);
+$("next").onclick = () => go(cur() + 1);
+addEventListener("keydown", e => { if (!lb.classList.contains("open")) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") go(cur() - 1); if (e.key === "ArrowRight") go(cur() + 1); });
+
+$("acc").innerHTML = C.accounts.map(([side, list]) => `<details><summary>${esc(side)}</summary>${list.map(([who, bank, no]) => `<div class="row"><p>${esc(bank)} ${esc(no)}<br><small>${esc(who)}</small></p><button type="button" data-copy="${esc(bank + " " + no)}">복사</button></div>`).join("")}</details>`).join("");
+
+$("closing").innerHTML = br(C.closing);
+
+let tt;
+const toast = m => { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 1800); };
+async function copy(text, done) {
+  try { await navigator.clipboard.writeText(text); toast(done); }
+  catch { const a = document.createElement("textarea"); a.value = text; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); toast(done); } catch { toast("복사가 안 됐어요. 길게 눌러 복사해 주세요"); } a.remove(); }
+}
+$("copyAddr").onclick = () => copy(C.address, "주소를 복사했어요");
+$("acc").addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if (b) copy(b.dataset.copy, "계좌번호를 복사했어요"); });
+
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("on"); io.unobserve(x.target); } }), {threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
